@@ -1,0 +1,238 @@
+/* VARIABLES GLOBALES - Définit les couleurs et valeurs réutilisables */
+:root {
+    --primary: #6A11CB;      /* Violet principal */
+    --secondary: #2575FC;    /* Bleu secondaire */
+    --dark: #2D3436;         /* Texte foncé */
+    --light: #F8F9FA;        /* Fond clair */
+    --shadow: 0 5px 15px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+/* RESET - Supprime les styles par défaut */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Padding inclus dans la largeur */
+}
+
+/* STYLES DE BASE */
+body {
+    font-family: 'Roboto', sans-serif; /* Police principale */
+    line-height: 1.6;
+    background: var(--light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 60px 0;
+}
+
+/* TITRES */
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+}
+
+/* BOUTONS - Style réutilisable */
+.btn {
+    padding: 12px 30px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* NAVBAR - Menu horizontal */
+.navbar {
+    position: fixed;
+    width: 100%;
+    background: white;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* MENU EN LIGNE - Éléments côte à côte */
+.nav-links {
+    display: flex; /* Affichage horizontal */
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--dark);
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+/* SECTION HERO - En-tête principal */
+.hero {
+    padding-top: 120px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    text-align: center;
+}
+
+/* SECTION ABOUT - Avec image et texte */
+.about-content {
+    display: flex;
+    flex-wrap: wrap; /* Responsive */
+    gap: 40px;
+    align-items: center;
+}
+
+.profile-img {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.about-text {
+    flex: 2;
+    min-width: 300px;
+}
+
+/* SECTION WORK - Grille de projets */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Grille responsive */
+    gap: 30px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-10px); /* Effet de levée */
+}
+
+/* SECTION RESUME - Timeline verticale */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+
+/* SECTION CONTACT - Formulaire + infos */
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.contact-info, .contact-form-container {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+/* FORMULAIRE - Champs de saisie */
+.contact-form {
+    display: grid;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Deux colonnes */
+    gap: 20px;
+}
+
+.form-group input, textarea, select {
+    padding: 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* FOOTER - Bas de page */
+.footer {
+    background: var(--dark);
+    color: white;
+    padding: 50px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+/* RESPONSIVE - Adaptations mobile */
+@media (max-width: 768px) {
+    /* Menu mobile empilé */
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        transition: var(--transition);
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    /* Une seule colonne pour les champs */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Empilement vertical */
+    .about-content,
+    .contact-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Ajustements mobiles */
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr; /* Une colonne */
+    }
+}
